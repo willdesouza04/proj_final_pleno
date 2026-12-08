@@ -1,0 +1,7 @@
+.databricks/
+.bundle/
+__pycache__/
+.venv/
+*.zip
+*.geojson
+data/

@@ -1,0 +1,29 @@
+bundle:
+  name: lakehouse-f1
+
+resources:
+  jobs:
+    pipeline_f1:
+      name: pipeline_f1
+      max_concurrent_runs: 1
+      parameters:
+        - name: ano
+          default: "2025"
+        - name: extrair
+          default: "nao"
+      tasks:
+        - task_key: setup
+          notebook_task:
+            notebook_path: ./notebooks/00_setup.py
+        - task_key: bronze
+          depends_on:
+            - task_key: setup
+          notebook_task:
+            notebook_path: ./notebooks/bronze_openf1.py
+            base_parameters:
+              tipo_sessao: "Race"
+
+targets:
+  dev:
+    mode: development
+    default: true
